@@ -27,7 +27,7 @@ class UserFactory extends Factory
         return [
             "username" => faker()->unique()->userName(),
             'password' => static::$password ??= Hash::make('password'),
-            'ful'
+            'full_name' => fake()->name(),
             'email' => fake()->unique()->safeEmail(),
             'phone' => fake()->phoneNumber(),
             'role_id' => fake()->numberBetween(1, 3),
