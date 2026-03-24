@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('username')->unique()->fillable();
             $table->string('password')->nullable();
-            $table->string('fullname');
+            $table->string('full_name');
             $table->string('email')->unique()->fillable();
             $table->string('phone');
             $table->unsignedBigInteger('role_id');
