@@ -70,26 +70,25 @@
 
 @endsection
 
-@section('scripts')
 
+@section('script')
     <script>
-        function menuToCart(menuId){
-
-        fetch("{{ route('cart.add') }}",{
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'X-CSRF-TOKEN': '{{ csrf_token() }}'
-
-        },
-        body: JSON.stringify({ id: menu_id })
-        })     
-        .then(response => response.json())
-        .then(data => {
-            allert(data.message);})
-        .catch(error => {
-            console.error('Error:', error);
-        });
-}   
-
+        function addToCart(menuId) {
+            fetch("{{ route('cart.add') }}", {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                },
+                body: JSON.stringify({ id: menuId })
+            })
+            .then(response => response.json())
+            .then(data => {
+                alert(data.message)
+            })
+            .catch((error) => {
+                console.error('Error:', error);
+            });
+        }
+    </script>
 @endsection

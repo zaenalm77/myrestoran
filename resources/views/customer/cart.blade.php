@@ -35,21 +35,21 @@
                             
                         @foreach($cart as $item)
                             @php
-                                $totalPrice = $item->price * $item->quantity;
+                                $totalPrice = $item['price'] * $item['qty'];
                                 $subtotal += $totalPrice;
                             @endphp
-                        @endforeach
+                       
                             <tr>
                                 <th scope="row">
                                     <div class="d-flex align-items-center">
-                                        <img src="https://images.unsplash.com/photo-1579954115545-a95591f28bfc?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" class="img-fluid me-5 rounded-circle" style="width: 80px; height: 80px;" alt="" alt="">
+                                        <img src="{{ asset('img_item_upload/'. $item['image']) }}" alt="{{ $item['name'] }}" class="img-fluid" style="width: 80px; height: 80px; object-fit: cover;">
                                     </div>
                                 </th>
                                 <td>
-                                    <p class="mb-0 mt-4">Strawberry Smoothie</p>
+                                    <p class="mb-0 mt-4">{{ $item['name'] }}</p>
                                 </td>
                                 <td>
-                                    <p class="mb-0 mt-4">Rp20.000,00</p>
+                                    <p class="mb-0 mt-4">Rp{{ number_format($item['price'], 0, ',', '.') }}</p>
                                 </td>
                                 <td>
                                     <div class="input-group quantity mt-4" style="width: 100px;">
@@ -67,7 +67,7 @@
                                     </div>
                                 </td>
                                 <td>
-                                    <p class="mb-0 mt-4">Rp20.000,00</p>
+                                    <p class="mb-0 mt-4">Rp{{ number_format($totalPrice, 0, ',', '.') }}</p>
                                 </td>
                                 <td>
                                     <button class="btn btn-md rounded-circle bg-light border mt-4" >
@@ -75,13 +75,14 @@
                                     </button>
                                 </td>
                             </tr>
+                        @endforeach
                         </tbody>
                     </table>
                 </div>
 
                 @php
-                    $tax = $subtotal * 0.1; // Menghitung pajak 10%
-                    $total = $subtotal + $tax; // Total pesanan
+                    $tax = $subtotal * 0.1; 
+                    $total = $subtotal + $tax; 
                 @endphp
                 <div class="row g-4 justify-content-end mt-1">
                     <div class="col-8"></div>

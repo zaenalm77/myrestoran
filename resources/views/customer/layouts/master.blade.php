@@ -38,6 +38,9 @@
     <!-- Template Javascript -->
     <script src="{{ asset('assets/customer/js/main.js') }}"></script>
 
+    {{-- TAMBAHKAN BARIS INI DI SINI --}}
+    @yield('script')
+
     <script>
         document.getElementById('currentYear').textContent = new Date().getFullYear();
     </script>

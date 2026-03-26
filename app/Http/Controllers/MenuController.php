@@ -28,18 +28,19 @@ class MenuController extends Controller
 
     public function addToCart(Request $request)
     {
-        $menuId = $request->input('menu_id');
+        $menuId = $request->input('id');
         $menu = Item::find($menuId);
 
         if (!$menu) {
-            return response()->json(
-                [   'status' => 'error',
-                    'message' => 'Menu item tidak ditemukan',
-                ],);
-
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Menu tidak ditemukan'
+            ]);
         }
-        
-        if (isset($cart[$menuId])) {
+
+        $cart = Session::get('cart');
+
+        if(isset($cart[$menuId])) {
             $cart[$menuId]['qty'] += 1;
         } else {
             $cart[$menuId] = [
@@ -47,16 +48,16 @@ class MenuController extends Controller
                 'name' => $menu->name,
                 'price' => $menu->price,
                 'image' => $menu->img,
-                'qty' => 1,
+                'qty' => 1
             ];
         }
-        session::put('cart', $cart);
 
-        return response()->json(
-            [   'status' => 'success',
-                'message' => 'Berhasil Ditambahkan ke Keranjang',
-                'cart' => $cart,
-            ],);
-        
+        Session::put('cart', $cart);
+
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Berhasil ditambahkan ke keranjang',
+            'cart' => $cart
+        ]);
     }
 }
