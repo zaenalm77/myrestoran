@@ -60,4 +60,69 @@ class MenuController extends Controller
             'cart' => $cart
         ]);
     }
+
+    public function updateCart(Request $request) // Perbaikan: Request (bukan Ewquest)
+{
+    $menuId = $request->input('id');
+    $newQty = $request->input('qty'); // Gunakan nama variabel yang konsisten
+
+    // Ambil data keranjang dari session
+    $cart = Session::get('cart');
+
+    // Cek apakah item ada di dalam keranjang
+    if (isset($cart[$menuId])) {
+        
+        // Jika qty adalah 0 atau kurang, hapus item dari keranjang
+        if ($newQty <= 0) {
+            unset($cart[$menuId]);
+            Session::put('cart', $cart);
+            return response()->json([
+                'success' => true, 
+                'message' => 'Item dihapus dari keranjang'
+            ]);
+        }
+
+        // Update jumlah (quantity)
+        $cart[$menuId]['qty'] = $newQty;
+        
+        Session::put('cart', $cart);
+        Session::flash('success', 'Keranjang berhasil diperbarui');
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Jumlah berhasil diperbarui'
+        ]);
+    }
+
+    return response()->json([
+        'success' => false,
+        'message' => 'Item tidak ditemukan di keranjang'
+    ]);
+}
+
+    public function removeFromCart(Request $request)
+    {
+        $menuId = $request->input('id');
+        $cart = Session::get('cart');
+
+        if (isset($cart[$menuId])) {
+            unset($cart[$menuId]);
+            Session::put('cart', $cart);
+            return response()->json([
+                'success' => true,
+                'message' => 'Item dihapus dari keranjang'
+            ]);
+        }
+
+        return response()->json([
+            'success' => false,
+            'message' => 'Item tidak ditemukan di keranjang'
+        ]);
+    }
+
+    public function clearCart()
+    {
+        Session::forget('cart');
+        return redirect()->route('cart')->with('success', 'Keranjang berhasil dikosongkan');
+    }
 }
